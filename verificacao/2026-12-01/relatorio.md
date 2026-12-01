@@ -114,3 +114,9 @@ Nada foi escrito no Webflow.
 ## Próximo passo
 
 Aprovas ou corriges, e só depois é que se mexe nos ficheiros de dados, nas traduções e nos resumos do Webflow. Nada foi tocado.
+## Acrescento das 17:00 UTC (execução de teste)
+
+Leitura da API das GitHub Actions (GET /repos/franklinsilvapt-arch/REPO/actions/workflows): funcionou nos três repos, sem erro. O `aplicar-alteracoes.yml` aparece e está ativo em depositos-comparator, corretoras-comparator e savings-comparator. Não disparei nenhum workflow.
+
+As rondas foram aplicadas às 16:51 e 16:52 UTC, antes de o `complemento.md` desta pasta ter sido publicado. O resultado da reverificação das entradas que faltavam está nesse ficheiro.
+- O `cta.href` da Trade Republic já está em produção como `/visit/traderepublic`, e esse atalho deu erro de cliente às 16:50 UTC. Se estiver mesmo partido, os cliques na Trade Republic caem no vazio. Convém abri-lo no browser.
