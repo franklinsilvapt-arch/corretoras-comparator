@@ -120,3 +120,8 @@ Leitura da API das GitHub Actions (GET /repos/franklinsilvapt-arch/REPO/actions/
 
 As rondas foram aplicadas às 16:51 e 16:52 UTC, antes de o `complemento.md` desta pasta ter sido publicado. O resultado da reverificação das entradas que faltavam está nesse ficheiro.
 - O `cta.href` da Trade Republic já está em produção como `/visit/traderepublic`, e esse atalho deu erro de cliente às 16:50 UTC. Se estiver mesmo partido, os cliques na Trade Republic caem no vazio. Convém abri-lo no browser.
+
+## Correção das 17:30 UTC
+
+- O Franklin confirmou que os links `/visit/` da Trade Republic funcionam. O erro de cliente vinha da ferramenta de leitura e não do link. Retiro o aviso.
+- Trade Republic, promoção de 4%. Continua sem fonte primária. Os T&C de promoções (PT, EN, AT e ES, cláusula 2.1.7) só descrevem 4% até 20.000€ durante 2 meses para clientes antigos que convidem alguém, desde 12/11/2026 e sem data de fim. A taxa padrão também não está impressa em documento nenhum. A oferta de 4% para novos clientes até 01/03/2027 só aparece em fontes secundárias (Rankia, DutchReview). Precisa de um clique teu na app ou no browser.
