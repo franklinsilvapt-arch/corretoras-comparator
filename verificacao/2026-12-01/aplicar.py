@@ -4,7 +4,7 @@
 Aprovado pelo Franklin a 2026-12-01. Substituicao de texto com guarda: se o
 texto antigo nao estiver la exatamente uma vez, o script para e nao grava nada.
 
-Fontes e raciocinio em verificacao/2026-12-01/relatorio.md.
+Fontes e raciocinio em verificacao/2026-12-01/relatorio.md e adenda.md.
 
   Trading 212  4,20% promocional -> 2,80%   A promocao so valia para contas
                                    abertas ate 30 de novembro de 2026 e acabou.
@@ -16,11 +16,23 @@ Fontes e raciocinio em verificacao/2026-12-01/relatorio.md.
   IBKR         1,985% / 1.985%   -> 2,047% / 2.047%   tabela de EUR da IBKR,
                                    tier acima de 10.000, "2.047% (BM - 0.5%)",
                                    IBKR Pro, interactivebrokers.ie
+  Trade Republic  /visit/trade-republic -> /visit/traderepublic no cta.href do
+                                   eu/data/brokers.json. Decisao do Franklin a
+                                   2026-12-01: uniformizar no slug sem hifen.
+                                   ATENCAO: so funciona depois de o atalho
+                                   /visit/traderepublic existir no
+                                   eupersonalfinance.eu. Ate la os cliques da
+                                   Trade Republic no comparador EU nao vao dar
+                                   a lado nenhum.
 
 Nota sobre a Trading 212 Markets Ltd: decisao do Franklin a 2026-12-01 foi que
 os 2,8% sao a pagina da EU GmbH e a entidade cipriota fica nos 2,50% do BCE. No
 eu/data/brokers.json as duas entidades partilham a mesma entrada, por isso a
 nota passa a dizer as duas taxas.
+
+Nota sobre o data/corretoras.json: o link da Trade Republic no site portugues e
+literaciafinanceira.pt/visita/trade-republic, que e outro site e outro atalho.
+Nao foi tocado, porque a decisao era sobre os /visit/ do eupersonalfinance.eu.
 
 Ficam de fora de proposito:
   Lightyear    a pagina dos Vaults diz 2.54% APY e a de precos diz "Up to
@@ -29,7 +41,8 @@ Ficam de fora de proposito:
   XTB          a taxa padrao de 1,10% nao esta impressa em lado nenhum. A
                campanha de 4,5% ate 31.12.2026 esta confirmada e nao mexe.
   Trade Republic  o dominio recusa leitura automatica e a promocao de 4% ate
-               1 de marco de 2027 nao foi confirmada nesta ronda.
+               1 de marco de 2027 nao foi confirmada nesta ronda. So o link
+               muda, a taxa fica.
 
 Uso:  python3 verificacao/2026-12-01/aplicar.py
       python3 verificacao/2026-12-01/aplicar.py --dry-run
@@ -57,6 +70,9 @@ TROCAS = {
 
         ('"interest": {"v": "4.20%", "s": "Promotional rate in euros for new Trading 212 EU GmbH Invest clients who open an account by 30 Nov 2026, for 4 months from activation. The standard EU GmbH rate is 2.50%. Clients of Trading 212 Markets Ltd (Poland, Italy, Greece and other countries) are not eligible for the promotion and earn 2.50% on euros, in line with the ECB deposit rate. Paid daily, no minimum. EU GmbH pays EUR interest on balances up to €100,000. Rates are variable"}',
          '"interest": {"v": "2.80%", "s": "Trading 212 EU GmbH pays 2.80% on euros, on balances up to €100,000, paid daily with no minimum. The 4.20% promotional rate, which only applied to accounts opened by 30 Nov 2026, has ended. Clients of Trading 212 Markets Ltd (Poland, Italy, Greece and other countries) earn 2.50% on euros, in line with the ECB deposit rate. Checked on 1 December 2026 on trading212.com. Rates are variable"}'),
+
+        ('"href": "https://www.eupersonalfinance.eu/visit/trade-republic"',
+         '"href": "https://www.eupersonalfinance.eu/visit/traderepublic"'),
 
         ('"verified": "16 November 2026"',
          '"verified": "1 December 2026"'),
