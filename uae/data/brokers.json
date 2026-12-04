@@ -1062,23 +1062,6 @@
    }
   },
   {
-   "id": "freedom24",
-   "name": "Freedom24",
-   "short": "F",
-   "color": "#3a4454",
-   "logo": "https://cdn.prod.website-files.com/685135bbeecd35e04c48602f/685954b1c114ef0d5892f4d6_Freedom24-icon.svg",
-   "type": "Global broker",
-   "order": 7,
-   "score": 4.5,
-   "cta": {
-    "href": "https://www.brokermatch.ae/visit/freedom24"
-   },
-   "review": null,
-   "risk": "Investments in securities and other financial instruments always involve the risk of loss of your capital.",
-   "hidden": true,
-   "pending": "UAE residents not confirmed on an official Freedom24 page (12 Oct 2026)"
-  },
-  {
    "id": "fusion",
    "name": "Fusion Markets",
    "short": "FM",
