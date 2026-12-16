@@ -72,7 +72,7 @@
     },
     "interest": {
      "v": "2,50%",
-     "s": "Depositorente van de ECB voor bestaande klanten, maandelijks uitbetaald. Nieuwe klanten in Nederland, België, Estland, Finland, Griekenland, Ierland, Italië, Letland, Litouwen, Luxemburg, Oostenrijk, Portugal, Slovenië, Slowakije en Spanje krijgen 4% tot €20.000 tot 1 maart 2027, en 2,50% daarboven. Duitsland en Frankrijk: 2,50% zonder plafond en zonder actie voor nieuwe klanten. Polen: 6% op zloty tot 200.000 PLN. Tarieven gecontroleerd op 13 november 2026"
+     "s": "Depositorente van de ECB voor bestaande klanten, maandelijks uitbetaald. Nieuwe klanten in Nederland, België, Estland, Finland, Griekenland, Ierland, Italië, Letland, Litouwen, Luxemburg, Oostenrijk, Portugal, Slovenië, Slowakije en Spanje krijgen 4% tot €20.000 tot 1 maart 2027, en 2,50% daarboven. Duitsland: 5% voor nieuwe klanten tot €20.000 tot 1 februari 2027, en 2,50% daarboven. Frankrijk: 2,50% zonder plafond en zonder actie voor nieuwe klanten. Polen: 6% op zloty tot 200.000 PLN. Tarieven gecontroleerd op 13 november 2026, Duitsland op 16 december 2026"
     },
     "entity": {
      "s": "Dezelfde Duitse bank bedient elk land"
@@ -129,7 +129,7 @@
     },
     "interest": {
      "v": "2,80%",
-     "s": "Trading 212 EU GmbH betaalt 2,80% op euro's, over een saldo tot €100.000, dagelijks uitbetaald, geen minimum. Het actietarief van 4,20%, alleen voor rekeningen geopend tot en met 30 november 2026, is afgelopen. Vanaf 3 december 2026 levert geld boven €100.000 bij EU GmbH 0% op (per rekening, alleen euro's). Klanten van Trading 212 Markets Ltd (onder meer Polen, Italië en Griekenland) ontvangen 2,50% op euro's, in lijn met de depositorente van de ECB. Gecontroleerd op 1 december 2026 op trading212.com. De rentes zijn variabel"
+     "s": "Trading 212 EU GmbH betaalt 2,80% op euro's, over een saldo tot €100.000, dagelijks uitbetaald, geen minimum. Het actietarief van 4,20%, alleen voor rekeningen geopend tot en met 30 november 2026, is afgelopen. Vanaf 3 december 2026 levert geld boven €100.000 bij EU GmbH 0% op (per rekening, alleen euro's). Klanten van Trading 212 Markets Ltd (onder meer Polen, Italië en Griekenland) ontvangen 2,50% op euro's, in lijn met de depositorente van de ECB. Gecontroleerd op 16 december 2026 op trading212.com. De rentes zijn variabel"
     },
     "entity": {
      "v": "Trading 212 EU GmbH of Trading 212 Markets Ltd",
@@ -196,7 +196,7 @@
     },
     "interest": {
      "v": "1,10%",
-     "s": "Standaardrente, boven de actieplafonds en na de eerste 90 dagen. Nieuwe klanten die tussen 14 oktober en 31 december 2026 een rekening openen, krijgen 4,50% over maximaal €20.000 gedurende 90 dagen, als ze elke kalendermaand minstens één order in aandelen of ETF's plaatsen. Rekeningen geopend vóór 14 oktober 2026 houden 3,50% over maximaal €100.000 in hun eerste 90 dagen. De rentes zijn variabel"
+     "s": "Standaardrente, boven de actieplafonds en na de eerste 90 dagen. Nieuwe klanten die tussen 14 oktober en 31 december 2026 een rekening openen, krijgen 4,50% over maximaal €20.000 gedurende 90 dagen, als ze elke kalendermaand minstens één order in aandelen of ETF's plaatsen. Rekeningen geopend vóór 14 oktober 2026 krijgen 2,60% over maximaal €100.000 in hun eerste 90 dagen. De standaardrente en de voorkeursrente gelden sinds 14 december 2026. De rentes zijn variabel"
     },
     "entity": {
      "s": "Lokale bijkantoren in DE, FR, ES, IT, PT, PL, CZ, SK, RO en HU. Overige landen: XTB Limited (CySEC)"
