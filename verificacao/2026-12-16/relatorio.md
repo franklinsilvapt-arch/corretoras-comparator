@@ -57,3 +57,15 @@ DEGIRO (comissões), eToro (ETF e inatividade), Lightyear (comissões e câmbio)
 - Trading 212 e XTB: as páginas abriram, mas sem as taxas.
 - Lightyear Savings: 2.52% em en-eu e 2.54% em en-pt. Temos 2.53%.
 - As restantes comissões e fontes não foram abertas.
+
+---
+
+# Terceira passagem, com o que o Franklin enviou e aprovou
+
+`aplicar-auto-2.py`. [Dry run](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/49776419743) e [aplicação](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/49776479366), ambos com success.
+
+- Trade Republic, EU: 5% na Alemanha para novos clientes, até €20,000 e até 1 February 2027.
+- XTB: 4,50%, 2,60% e 1,10% confirmados, em vigor desde 14/12/2026. Aviso de CFD no PT de 77% para 79%.
+- Trading 212: 2,80% confirmado a 16/12/2026.
+- Traduções NL e PL atualizadas. A holandesa ainda dizia 3,50% na taxa preferencial da XTB e passou a 2,60%.
+- Webflow, só staging: resumo de corretoras da Alemanha.
