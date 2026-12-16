@@ -31,3 +31,29 @@ Produção e staging do broker comparator EU continuam iguais, byte a byte (JS e
 ## Não consegui confirmar
 
 Nenhuma corretora ficou confirmada. Bloqueiam a data todas as entradas dos dois ficheiros, incluindo os juros da IBKR, Trading 212, Trade Republic, XTB, Scalable e BUX, as comissões e as listas `countries`.
+
+---
+
+# Segunda passagem, com o Franklin presente (10:00 a 10:25 UTC)
+
+## Aplicado
+
+`aplicar-auto.py`. [Dry run](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/49772620089) e [aplicação](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/49772656025), ambos com success.
+
+- Interactive Brokers, nos dois ficheiros: 2,047% para 1,917% (https://www.interactivebrokers.ie/en/accounts/fees/pricing-interest-rates.php).
+- Scalable Capital, no EU: 2.60% mantém-se. A nota passa a dizer que sobe para 2.85% a 1 de janeiro de 2027 (https://de.scalable.capital/tagesgeld).
+- Traduções NL e PL da IBKR e da Scalable atualizadas. Em polaco, o złoty na IBKR passa a 1,519%.
+- Webflow: resumo da IBKR atualizado nos 22 países, mais NL e PL. Só no staging.
+
+As datas dos ficheiros não mudam.
+
+## Confirmado
+
+DEGIRO (comissões), eToro (ETF e inatividade), Lightyear (comissões e câmbio) e as listas de países da Trading 212.
+
+## Não consegui confirmar
+
+- Trade Republic: a página de juros falhou e a de apoio não tem taxas. A página da Alemanha no nosso site, editada a 15/12, fala em 5% até 20.000€ até 1/02/2027, mas o `brokers.json` diz que a Alemanha não tem oferta para novos clientes.
+- Trading 212 e XTB: as páginas abriram, mas sem as taxas.
+- Lightyear Savings: 2.52% em en-eu e 2.54% em en-pt. Temos 2.53%.
+- As restantes comissões e fontes não foram abertas.
