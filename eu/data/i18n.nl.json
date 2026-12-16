@@ -272,8 +272,8 @@
      "s": "Basis-FOP-overboeking. De ontvangende broker kan kosten rekenen"
     },
     "interest": {
-     "v": "1,968%",
-     "s": "Niets over de eerste €10.000, daarboven 1,968% (benchmark min 0,5 procentpunt). Naar rato als je rekening onder $100.000 blijft. Stand op 20 oktober 2026"
+     "v": "1,917%",
+     "s": "Niets over de eerste €10.000, daarboven 1,917% (benchmark min 0,5 procentpunt). Naar rato als je rekening onder $100.000 blijft. Stand op 16 december 2026"
     },
     "regulator": {
      "v": "Central Bank of Ireland"
@@ -646,7 +646,7 @@
     },
     "interest": {
      "v": "2,60%",
-     "s": "Op de aparte Overnight-rekening, zonder plafond. Variabel"
+     "s": "Op de aparte Overnight-rekening, zonder plafond. Stijgt naar 2,85% op 1 januari 2027. Variabel"
     },
     "regulator": {
      "v": "BaFin en Bundesbank (Duitsland)"
