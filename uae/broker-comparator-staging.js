@@ -351,7 +351,7 @@
       root.innerHTML =
         '<div class="cc-meta">' +
           '<a class="cc-author" href="' + AUTH + 'pedro-braz"><span class="cc-av"><img src="' + CDN + '685ea761625d5813acfbcbcd_pedro-braz.avif" alt="" onerror="this.parentNode.textContent=\'PB\'"></span><span><span class="cc-al">' + T.author + '</span><span class="cc-an">Pedro Braz</span></span></a>' +
-          '<a class="cc-author" href="' + AUTH + 'franklin-silva"><span class="cc-av"><img src="' + CDN + '685ea7ab9b98a648337af86f_franklin-silva.avif" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cc-al">' + T.reviewer + '</span><span class="cc-an">Franklin Silva</span></span></a>' +
+          '<a class="cc-author" href="' + AUTH + 'franklin-silva"><span class="cc-av"><img src="' + CDN + '685ea7ab9b98a648337af86f_franklin-silva.avif" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cc-al">' + T.reviewer + '</span><span class="cc-an">Franklin C. da Silva</span></span></a>' +
           '<span class="cc-author"><span class="cc-av"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span><span class="cc-al">' + T.lastChecked + '</span><span class="cc-an">' + esc(VERIFIED) + '</span></span></span>' +
         '</div>' +
         '<div class="cc-panel">' +
