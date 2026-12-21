@@ -275,7 +275,7 @@
       root.innerHTML =
         '<div class="cc-meta">'+
           '<a class="cc-author" href="'+EU+'/authors/pedro-braz"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe27339d0478018a43f6_pedro-braz.jpg" alt="" onerror="this.parentNode.textContent=\'PB\'"></span><span><span class="cc-al">'+T.author+'</span><span class="cc-an">Pedro Braz</span></span></a>'+
-          '<a class="cc-author" href="'+EU+'/authors/franklin-silva"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe1f4b3e6c03cba5a6e2_franklin-silva.jpg" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cc-al">'+T.reviewer+'</span><span class="cc-an">Franklin Silva</span></span></a>'+
+          '<a class="cc-author" href="'+EU+'/authors/franklin-silva"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe1f4b3e6c03cba5a6e2_franklin-silva.jpg" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cc-al">'+T.reviewer+'</span><span class="cc-an">Franklin C. da Silva</span></span></a>'+
           '<span class="cc-author"><span class="cc-av">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+'</span><span><span class="cc-al">'+T.lastChecked+'</span><span class="cc-an">'+VERIFIED+'</span></span></span>'+
         '</div>'+
         '<div class="cc-panel">'+
