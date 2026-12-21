@@ -69,3 +69,9 @@ DEGIRO (comissões), eToro (ETF e inatividade), Lightyear (comissões e câmbio)
 - Trading 212: 2,80% confirmado a 16/12/2026.
 - Traduções NL e PL atualizadas. A holandesa ainda dizia 3,50% na taxa preferencial da XTB e passou a 2,60%.
 - Webflow, só staging: resumo de corretoras da Alemanha.
+
+---
+
+# 21 de dezembro, aprovado pelo Franklin
+
+`aplicar-auto-3.py`: Lightyear Savings passa de 2,53% para 2,55% no lf.pt (lightyear.com/en-pt/vaults, fundo da J.P. Morgan) e para 2,54% no EUPF (lightyear.com/en-eu/vaults, fundo da BlackRock). As duas páginas da Lightyear mostram fundos diferentes.
