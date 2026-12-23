@@ -75,7 +75,7 @@
     },
     "interest": {
      "v": "6% (PLN)",
-     "s": "W Polsce 6% od środków w złotych do 200 000 zł, wypłacane co miesiąc. W innych krajach stopa depozytowa EBC (2,50%) dla obecnych klientów. Nowi klienci w Austrii, Belgii, Estonii, Finlandii, Grecji, Hiszpanii, Holandii, Irlandii, Luksemburgu, Portugalii, Słowenii i we Włoszech oraz na Litwie, Łotwie i Słowacji dostają 4% do 20 000 € do 1 marca 2027, a powyżej tej kwoty 2,50%. W Niemczech 5% dla nowych klientów do 20 000 € do 1 lutego 2027, a powyżej tej kwoty 2,50%. We Francji 2,50% bez limitu i bez oferty dla nowych klientów. Stawki sprawdzone 13 listopada 2026, Niemcy 16 grudnia 2026"
+     "s": "W Polsce 6% od środków w złotych do 100 000 zł dla nowych klientów, do 1 kwietnia 2027, wypłacane co miesiąc. W innych krajach stopa depozytowa EBC (2,75% od 23 grudnia 2026) dla obecnych klientów. Nowi klienci w Austrii, Belgii, Estonii, Finlandii, Grecji, Hiszpanii, Holandii, Irlandii, Luksemburgu, Portugalii, Słowenii i we Włoszech oraz na Litwie, Łotwie i Słowacji dostają 4% do 20 000 € do 1 marca 2027, a powyżej tej kwoty 2,75%. W Niemczech 5% dla nowych klientów do 20 000 € do 1 lutego 2027, a powyżej tej kwoty 2,75%. We Francji 2,75% bez limitu i bez oferty dla nowych klientów. Stawki sprawdzone 23 grudnia 2026"
     },
     "entity": {
      "s": "Ten sam niemiecki bank obsługuje każdy kraj"
@@ -212,7 +212,7 @@
     },
     "interest": {
      "v": "1,10%",
-     "s": "Stawka standardowa w euro. Nowi klienci w Polsce dostają przez pierwsze 90 dni 2,60% od euro i 2,80% od złotych, do równowartości 100 000 €. Standardowo 1,10% od euro i 1,40% od złotych (stan na 19 października 2026). W innych krajach UE nowi klienci, którzy otworzą konto od 14 października do 31 grudnia 2026, dostają 4,50% do 20 000 € przez 90 dni, jeśli co miesiąc złożą co najmniej jedno zlecenie na akcje lub ETF. Stawki są zmienne"
+     "s": "Stawka standardowa w euro. Nowi klienci w Polsce dostają przez pierwsze 90 dni 2,60% od euro i 3,00% od złotych, do równowartości 100 000 €. Standardowo 1,10% od euro i 1,50% od złotych (stawki od 21 grudnia 2026). W innych krajach UE nowi klienci, którzy otworzą konto od 14 października do 31 grudnia 2026, dostają 4,50% do 20 000 € przez 90 dni, jeśli co miesiąc złożą co najmniej jedno zlecenie na akcje lub ETF. Stawki są zmienne"
     },
     "entity": {
      "s": "Lokalne oddziały w DE, FR, ES, IT, PT, PL, CZ, SK, RO i HU. Pozostałe kraje: XTB Limited (CySEC)"
@@ -289,8 +289,8 @@
      "s": "Podstawowy transfer FOP. Broker przyjmujący może pobrać opłatę"
     },
     "interest": {
-     "v": "1,917%",
-     "s": "Brak odsetek od pierwszych 10 000 €, powyżej 1,917% (stopa referencyjna minus 0,5 pkt proc.). Proporcjonalnie niższa, jeśli rachunek jest poniżej 100 000 $. Od złotych: nic do 400 000 zł, powyżej 1,519%. Stan na 16 grudnia 2026"
+     "v": "2,190%",
+     "s": "Brak odsetek od pierwszych 10 000 €, powyżej 2,190% (stopa referencyjna minus 0,5 pkt proc.). Proporcjonalnie niższa, jeśli rachunek jest poniżej 100 000 $. Od złotych: nic do 400 000 zł, powyżej 1,853%. Stan na 21 grudnia 2026, sprawdzone 23 grudnia 2026"
     },
     "regulator": {
      "v": "Central Bank of Ireland"
@@ -405,7 +405,7 @@
      "s": "Według wsparcia eToro, nieopublikowane na stronie"
     },
     "interest": {
-     "s": "Tylko od sald w dolarach: 3% do 50 000 $ i 3,80% powyżej"
+     "s": "Tylko od sald w dolarach: 3,20% do 50 000 $ i 4,00% powyżej. Sprawdzone 23 grudnia 2026"
     },
     "regulator": {
      "v": "CySEC (Cypr)"
@@ -521,7 +521,7 @@
      "s": "Każda pozycja musi być warta co najmniej 1 000 €. Ułamków nie da się przenieść"
     },
     "interest": {
-     "s": "Brak odsetek od niezainwestowanych euro. Fundusz rynku pieniężnego Savings płaci 2,46% APY w euro, po opłatach (nie w Belgii)"
+     "s": "Brak odsetek od niezainwestowanych euro. Fundusz rynku pieniężnego Savings płaci 2,54% APY w euro, po opłatach (nie w Belgii)"
     },
     "regulator": {
      "v": "EFSA (Estonia)"
@@ -768,7 +768,7 @@
      "s": "BUX nie przenosi portfeli do innych brokerów"
     },
     "interest": {
-     "s": "Plan Basic. Plus: 1,75%, a Prime: 2,00% do 100 000 €"
+     "s": "Plan Basic. Plus: 2,00%, a Prime: 2,50% do 100 000 €. Powyżej tej kwoty Prime płaci 1,65%, a Plus nic. Sprawdzone 23 grudnia 2026"
     },
     "entity": {
      "s": "Część ABN AMRO. Środki są trzymane w ABN AMRO Clearing Bank"
