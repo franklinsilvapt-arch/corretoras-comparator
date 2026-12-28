@@ -87,7 +87,7 @@
     },
     'openbank': {
       etf: function(a){ return {v:1, s:'1€ por compra ou venda, em qualquer mercado'}; },
-      us: function(a){ return {v:1+a*0.007, s:'1€ + câmbio de 0,70% (1% a partir de 8/11/2026)'}; },
+      us: function(a){ return {v:1+a*0.01, s:'1€ + câmbio de 1%'}; },
       plan: function(m){ return {v:12, s:'12 ordens de 1€'}; },
       custody: function(p){ return {v:0, s:'0€ a partir de 1 de outubro de 2026'}; }
     },
