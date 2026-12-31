@@ -186,7 +186,7 @@
    "type": "Broker",
    "risk": "76-83% detalicznych rachunków CFD traci pieniądze.",
    "offer": {
-    "t": "Darmowa akcja w niektórych krajach, zależnie od lokalnej kampanii"
+    "t": "Darmowa akcja, gdy XTB prowadzi kampanię w Twoim kraju"
    },
    "t": {
     "etfFee": {
@@ -211,8 +211,8 @@
      "s": "Papiery hiszpańskie: 0,10% (min. 100 €)"
     },
     "interest": {
-     "v": "1,10%",
-     "s": "Stawka standardowa w euro. Nowi klienci w Polsce dostają przez pierwsze 90 dni 2,60% od euro i 3,00% od złotych, do równowartości 100 000 €. Standardowo 1,10% od euro i 1,50% od złotych (stawki od 21 grudnia 2026). W innych krajach UE nowi klienci, którzy otworzą konto od 14 października do 31 grudnia 2026, dostają 4,50% do 20 000 € przez 90 dni, jeśli co miesiąc złożą co najmniej jedno zlecenie na akcje lub ETF. Stawki są zmienne"
+     "v": "1,30%",
+     "s": "Stawka standardowa w euro. Nowi klienci w Polsce dostają przez pierwsze 90 dni 2,80% od euro i 3,00% od złotych, do równowartości 100 000 €. Standardowo 1,30% od euro i 1,50% od złotych (stawki od 28 grudnia 2026). Stawki są zmienne"
     },
     "entity": {
      "s": "Lokalne oddziały w DE, FR, ES, IT, PT, PL, CZ, SK, RO i HU. Pozostałe kraje: XTB Limited (CySEC)"
