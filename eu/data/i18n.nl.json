@@ -170,7 +170,7 @@
    "type": "Broker",
    "risk": "76-83% van de particuliere CFD-rekeningen verliest geld.",
    "offer": {
-    "t": "Gratis aandeel in sommige landen, afhankelijk van de lokale campagne"
+    "t": "Gratis aandeel wanneer XTB in jouw land een actie heeft"
    },
    "t": {
     "etfFee": {
@@ -195,8 +195,8 @@
      "s": "Spaanse effecten: 0,10% (min. €100)"
     },
     "interest": {
-     "v": "1,10%",
-     "s": "Standaardrente, boven de actieplafonds en na de eerste 90 dagen. Nieuwe klanten die tussen 14 oktober en 31 december 2026 een rekening openen, krijgen 4,50% over maximaal €20.000 gedurende 90 dagen, als ze elke kalendermaand minstens één order in aandelen of ETF's plaatsen. Rekeningen geopend vóór 14 oktober 2026 krijgen 2,60% over maximaal €100.000 in hun eerste 90 dagen. De standaardrente en de voorkeursrente gelden sinds 21 december 2026. De rentes zijn variabel"
+     "v": "1,30%",
+     "s": "Standaardrente, boven de actieplafonds en na de eerste 90 dagen. Nieuwe klanten krijgen 2,80% over maximaal €100.000 in hun eerste 90 dagen. De standaardrente en de voorkeursrente gelden sinds 28 december 2026. De rentes zijn variabel"
     },
     "entity": {
      "s": "Lokale bijkantoren in DE, FR, ES, IT, PT, PL, CZ, SK, RO en HU. Overige landen: XTB Limited (CySEC)"
