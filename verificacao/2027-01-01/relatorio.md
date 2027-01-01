@@ -52,3 +52,12 @@ Traduções NL e PL atualizadas. Webflow, só staging: resumos dos 22 países, m
 ## Continua por confirmar, bloqueia a data
 
 Trade Republic, Trading 212, XTB (a tabela de taxas vem vazia), eToro (cópia de 11/12/2026) e as comissões, que não foram revistas uma a uma.
+
+
+---
+
+# Terceira passagem: decisão do Franklin
+
+`aplicar-auto-2.py`: [dry run](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/53131817380) e [aplicação](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/53131838036), ambos com success.
+
+- DEGIRO: oferta nova no eu/data/brokers.json, com o texto a dizer que é só para a Irlanda e até 31/01/2027. Aparece em todos os países, porque o comparador não filtra ofertas por país. Tirar a 1/02/2027.
