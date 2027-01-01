@@ -11,6 +11,18 @@ Ficheiros servidos pelo GitHub Pages em https://franklinsilvapt-arch.github.io/c
 
 Regra de verificação: cada valor é confirmado no site ou preçário oficial da corretora.
 
+### Piloto: código fixo a um commit (janeiro de 2027, só staging)
+
+Hoje a página carrega o JS e o CSS do GitHub Pages, ou seja, do `main`: qualquer push para o `main` passa a correr no site sem revisão. O piloto separa código e dados.
+
+- Código (JS, CSS, logos): o custom code do Webflow aponta para o jsDelivr com `@<commit>` (`webflow-custom-code-piloto.html`). Só muda quando alguém troca o hash no Webflow e publica.
+- Dados (`data/corretoras.json`): continuam a vir do GitHub Pages (`main`) e a atualizar sozinhos. O JS vai buscá-los a um endereço fixo (`DADOS`), não à pasta de onde foi carregado.
+- Os dados são tratados como não confiáveis: links só em https e só para os domínios da lista `HOSTS` no JS, cores e logos validados, textos e data de verificação sempre escapados. Um JSON adulterado pode mostrar números errados, mas não injeta código nem leva cliques para outro domínio.
+- Corretora nova: juntar o domínio a `HOSTS` (além do `CALC`) e fixar um commit novo.
+- Pôr código novo no ar: merge, copiar o hash do commit, trocar `COMMIT` no custom code da página e publicar o Webflow.
+
+Por agora só o `comparador-corretoras-staging.js` tem estas alterações. Produção fica igual até o piloto ser validado.
+
 ## Comparador de brokers do BrokerMatch (brokermatch.ae), pasta `uae/`
 
 - `uae/data/brokers.json`: dados de todos os brokers do BrokerMatch. Em `t` está o texto das tabelas e em `calc` os números dos quatro custos calculados (ações dos EUA com a conversão de AED, ações dos EAU no ADX ou DFM, 1 lote de EUR/USD e a carteira durante um ano). `c: true` mostra a etiqueta "To be confirmed". Os brokers com `hidden: true` ainda não aparecem no comparador (o motivo está em `pending`). Alterações de dados vão direto para produção.
