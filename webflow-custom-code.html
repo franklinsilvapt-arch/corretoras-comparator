@@ -1,18 +1,27 @@
-<!-- Comparador de corretoras LF: custom code da página no Webflow (o que lá está desde 1 de outubro de 2026).
+<!-- Comparador de corretoras LF: custom code da página no Webflow (versão de 1 de janeiro de 2027).
      Na página tem de existir um div nativo com o ID lf-cc.
-     No staging (webflow.io) carrega os ficheiros -staging; em produção os normais.
-     Ao mudar CSS ou JS, sobe o v= para limpar a cache.
+     O JS, o CSS e os logos vêm de um commit fixo do jsDelivr (COMMIT), em staging e em produção: um push para o main
+     não muda o código da página. No staging (webflow.io) carrega os ficheiros -staging; em produção os normais.
+     Para pôr código novo no ar: copiar o hash completo do commit (40 caracteres), trocar COMMIT no head e no footer
+     e publicar o Webflow. Não uses @main nem um nome de branch. Com hash não é preciso v= (o ficheiro nunca muda).
+     Os dados (data/corretoras.json) continuam a vir do GitHub Pages (main): é o próprio JS que os vai buscar lá.
      Os scripts não podem ser escritos com document.write: o Chrome pode bloquear scripts de outro domínio escritos assim
      em ligações lentas, no primeiro carregamento, e o comparador ficava em branco até recarregar a página. -->
 
-<!-- 1. Inside <head> tag (o CSS pode continuar em document.write, o bloqueio só se aplica a scripts).
-     Se este CSS falhar, o comparador-corretoras.js deteta-o e volta a carregá-lo do jsDelivr (ensureCss, desde 18/11/2026). -->
-<script>document.write('<link rel="stylesheet" href="https://franklinsilvapt-arch.github.io/corretoras-comparator/comparador-corretoras'+(/\.webflow\.io$/.test(location.hostname)?'-staging':'')+'.css?v=20260928e">')</script>
+<!-- 1. Inside <head> tag (o CSS pode continuar em document.write, o bloqueio só se aplica a scripts) -->
+<script>
+(function () {
+  var COMMIT = 'HASH_DE_40_CARACTERES';
+  var stg = /\.webflow\.io$/.test(location.hostname) ? '-staging' : '';
+  document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/corretoras-comparator@' + COMMIT + '/comparador-corretoras' + stg + '.css">');
+})();
+</script>
 
 <!-- 2. Before </body> tag -->
 <script>
 (function () {
-  var base = 'https://franklinsilvapt-arch.github.io/corretoras-comparator/';
+  var COMMIT = 'HASH_DE_40_CARACTERES';
+  var base = 'https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/corretoras-comparator@' + COMMIT + '/';
   var stg = /\.webflow\.io$/.test(location.hostname) ? '-staging' : '';
   var alvo = document.getElementById('lf-cc');
   if (alvo && !alvo.innerHTML.replace(/\s/g, '')) alvo.innerHTML = '<p style="text-align:center;color:#697386">A carregar o comparador...</p>';
@@ -26,7 +35,9 @@
     };
     document.body.appendChild(s);
   }
-  carregar('logos.js?v=20260924g', 1, false);
-  carregar('comparador-corretoras' + stg + '.js?v=20260928e', 2, true);
+  carregar('logos.js', 1, false);
+  carregar('comparador-corretoras' + stg + '.js', 2, true);
 })();
 </script>
+<!-- Alerta por email (Seguir custos). Ao mudar o alertas-lf.js, sobe o v=. -->
+<script src="https://franklinsilvapt-arch.github.io/depositos-comparator/alertas-lf.js?v=20261027d" defer></script>
