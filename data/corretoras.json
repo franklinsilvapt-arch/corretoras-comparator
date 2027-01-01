@@ -323,16 +323,16 @@
    "src": "https://www.bancocarregosa.com/pt/repositorio/precarios/precario-de-produtos-financeiros.pdf",
    "t": {
     "etfFee": {
-     "v": "7€ até 31/12/2026",
-     "s": "GoBulling Investor, ordens < 20.000€ na Euronext. Depois: 0,08% (mín. 10€). Acresce selo"
+     "v": "0,08% (mín. 10€)",
+     "s": "GoBulling Investor, na Euronext. Acresce 4% de selo"
     },
     "pt": {
-     "v": "7€ até 31/12/2026",
-     "s": "Depois: 7,50€ (ordens < 50.000€)"
+     "v": "7,50€",
+     "s": "Ordens abaixo de 50.000€. Acresce selo"
     },
     "usFee": {
-     "v": "7€ até 31/12/2026",
-     "s": "Ordens até 20.000$. Depois: 0,05$/ação (mín. 12,50$). Acresce selo"
+     "v": "0,05$ por ação (mín. 12,50$)",
+     "s": "Acresce selo"
     },
     "fx": {
      "v": "0,5%",
@@ -1309,7 +1309,7 @@
     },
     "interest": {
      "v": "2,80%",
-     "s": "Taxa em euros, paga diariamente, sem mínimo e até um saldo de 100.000€. A promoção de 4,20%, que só valia para contas abertas até 30 de novembro de 2026, acabou. Verificado a 16/12/2026 em trading212.com/pt/interest-on-cash. Taxas variáveis"
+     "s": "Taxa em euros, paga diariamente, sem mínimo e até um saldo de 100.000€. A promoção de 4,20%, que só valia para contas abertas até 30 de novembro de 2026, acabou. Verificado a 1/1/2027 na app, para contas na Trading 212 EU GmbH. Taxas variáveis"
     },
     "entity": {
      "v": "Trading 212 EU GmbH",
