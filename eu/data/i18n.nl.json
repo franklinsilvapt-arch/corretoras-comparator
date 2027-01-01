@@ -272,8 +272,8 @@
      "s": "Basis-FOP-overboeking. De ontvangende broker kan kosten rekenen"
     },
     "interest": {
-     "v": "2,190%",
-     "s": "Niets over de eerste €10.000, daarboven 2,190% (benchmark min 0,5 procentpunt). Naar rato als je rekening onder $100.000 blijft. Stand op 21 december 2026, gecontroleerd op 23 december 2026"
+     "v": "2,564%",
+     "s": "Niets over de eerste €10.000, daarboven 2,564% (benchmark min 0,5 procentpunt). Naar rato als je rekening onder $100.000 blijft. Gecontroleerd op 1 januari 2027"
     },
     "regulator": {
      "v": "Central Bank of Ireland"
@@ -479,7 +479,7 @@
      "s": "Elke positie moet minstens €1.000 waard zijn. Fracties kunnen niet worden overgeboekt"
     },
     "interest": {
-     "s": "Geen rente op niet-belegde euro's. Het geldmarktfonds Savings betaalt 2,54% APY in euro, na kosten (niet in België)"
+     "s": "Geen rente op niet-belegde euro's. Het geldmarktfonds Savings betaalt 2,75% APY in euro (2,72% in Portugal), na kosten (niet in België)"
     },
     "regulator": {
      "v": "EFSA (Estland)"
@@ -645,8 +645,8 @@
      "s": "Geen overboekingskosten in de tarievenlijst"
     },
     "interest": {
-     "v": "2,60%",
-     "s": "Op de aparte Overnight-rekening, zonder plafond. Stijgt naar 2,85% op 1 januari 2027. Variabel"
+     "v": "2,85%",
+     "s": "Op de aparte Overnight-rekening, zonder plafond. In Duitsland krijgen nieuwe klanten 6% over maximaal €10.000 tot 1 maart 2027. Gecontroleerd op 1 januari 2027. Variabel"
     },
     "regulator": {
      "v": "BaFin en Bundesbank (Duitsland)"

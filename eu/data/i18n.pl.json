@@ -289,8 +289,8 @@
      "s": "Podstawowy transfer FOP. Broker przyjmujący może pobrać opłatę"
     },
     "interest": {
-     "v": "2,190%",
-     "s": "Brak odsetek od pierwszych 10 000 €, powyżej 2,190% (stopa referencyjna minus 0,5 pkt proc.). Proporcjonalnie niższa, jeśli rachunek jest poniżej 100 000 $. Od złotych: nic do 400 000 zł, powyżej 1,853%. Stan na 21 grudnia 2026, sprawdzone 23 grudnia 2026"
+     "v": "2,564%",
+     "s": "Brak odsetek od pierwszych 10 000 €, powyżej 2,564% (stopa referencyjna minus 0,5 pkt proc.). Proporcjonalnie niższa, jeśli rachunek jest poniżej 100 000 $. Od złotych: nic do 400 000 zł, powyżej 1,724%. Sprawdzone 1 stycznia 2027"
     },
     "regulator": {
      "v": "Central Bank of Ireland"
@@ -521,7 +521,7 @@
      "s": "Każda pozycja musi być warta co najmniej 1 000 €. Ułamków nie da się przenieść"
     },
     "interest": {
-     "s": "Brak odsetek od niezainwestowanych euro. Fundusz rynku pieniężnego Savings płaci 2,54% APY w euro, po opłatach (nie w Belgii)"
+     "s": "Brak odsetek od niezainwestowanych euro. Fundusz rynku pieniężnego Savings płaci 2,75% APY w euro (2,72% w Portugalii), po opłatach (nie w Belgii)"
     },
     "regulator": {
      "v": "EFSA (Estonia)"
@@ -707,8 +707,8 @@
      "s": "Brak opłaty za transfer w tabeli kosztów"
     },
     "interest": {
-     "v": "2,60%",
-     "s": "Na osobnym rachunku Overnight, bez limitu. Od 1 stycznia 2027 wzrośnie do 2,85%. Zmienne"
+     "v": "2,85%",
+     "s": "Na osobnym rachunku Overnight, bez limitu. W Niemczech nowi klienci dostają 6% od maksymalnie 10 000 € do 1 marca 2027. Sprawdzone 1 stycznia 2027. Zmienne"
     },
     "regulator": {
      "v": "BaFin i Bundesbank (Niemcy)"
