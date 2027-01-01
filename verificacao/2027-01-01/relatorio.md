@@ -105,3 +105,31 @@ Pedido do Franklin: confirmar o que bloqueava a data do `data/corretoras.json`. 
 - O `eu/data/brokers.json` também diz "Spanish securities: 0.10% (min. €100)" na transferência da XTB, com tradução em NL e PL. A tabela portuguesa de 30/12/2026 já não tem essa regra. Ver as tabelas dos outros países antes de mexer.
 
 `verificado` fica em "1 de dezembro de 2026".
+
+
+---
+
+# Quinta passagem: decisões do Franklin e preçários que faltavam (15:25 UTC)
+
+## Aplicado
+
+`aplicar-decisoes.py` e as funções de custo em `comparador-corretoras.js` e `comparador-corretoras-staging.js`:
+
+- Trading 212: o Franklin confirmou 2,80% nas contas da Trading 212 EU GmbH (Alemanha, a entidade de Portugal) e 2,75% nas do Chipre. O valor fica. A nota passa a dizer "Verificado a 1/1/2027 na app, para contas na Trading 212 EU GmbH", porque a página pública mostra a taxa do Chipre.
+- Banco Carregosa: fim da campanha de 7€ por ordem. Passam a valer os preços normais que o texto já trazia: Euronext 0,08% (mín. 10€), Lisboa 7,50€ (ordens abaixo de 50.000€), EUA 0,05$ por ação (mín. 12,50$). As contas dos cenários (ETF, EUA e plano mensal) seguem os mesmos valores. O site do banco continua em manutenção: estes números vêm da leitura anterior do preçário e ficam por reconfirmar.
+
+## Preçários lidos nesta passagem, sem diferenças
+
+- Banco Best (PDF enviado pelo Franklin, em vigor a 12 de novembro de 2026): Best Trading Pro a 0,08% (mín. 10€) na Xetra e na Euronext, Lisboa 7,90€, EUA 0,05$ por ação acima de 10$ (mín. 14$), custódia não aplicável, manutenção mínima de 250€. Conta normal: Lisboa 6,25€, Europa e EUA 0,25% (mín. 12€), custódia 6€ + IVA por trimestre. Câmbio com diferencial de 5 por mil. Transferência de saída 1,00% + IVA (mín. 30€ + IVA) por ISIN.
+- Openbank (tarifário v. 4/2026, lido no visualizador de PDF): ações e ETFs 1,00€, câmbio com diferencial de 1%, dividendos 0,25% (mín. 1,50€), custódia 0,00%, transferência para outra entidade 0,30% (máx. 150€).
+- N26 (n26.com/en-eu/stocks-and-etfs): 0,90€ por transação, 3 ordens grátis por mês no Go e 10 no Metal. O PDF de 118 páginas (versão 2.5, de 20.10.2026) abre no browser mas não dá para extrair o texto.
+- BiG (preçário completo, parte de títulos de 28-jul-2026): transferência de carteira para outra instituição 0,25% (mín. 25€), obrigações 0,5% (mín. 25€), dividendos 2% (mín. 2,50€), guarda de títulos 6€ por trimestre.
+- Banco Invest (folheto de comissões e despesas, em vigor a 08-set-2026): manutenção da conta DO de 7,50€ por trimestre mais selo, só com relações valoradas abaixo de 5.000€ e sem movimentos há mais de 1 ano.
+
+## O que continua sem fonte pública lida hoje
+
+- Banco Carregosa: site em manutenção (todas as linhas).
+- Trade Republic: os 2,75% dos clientes existentes só se veem na app.
+- eToro: os 100$ por posição na transferência vêm do apoio ao cliente.
+
+`verificado` fica em "1 de dezembro de 2026" até o Franklin decidir.
