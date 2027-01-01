@@ -641,7 +641,7 @@
     },
     "interest": {
      "v": "0%",
-     "s": "Em euros. Só paga sobre saldo em dólares: 3,20% com património até 50.000$ e 4,00% acima (verificado a 23/12/2026). Tens de ativar no Club"
+     "s": "Em euros. Só paga sobre saldo em dólares: 3,20% com património até 50.000$ e 4,00% acima (verificado a 1/1/2027). Tens de ativar no Club"
     },
     "entity": {
      "v": "eToro (Europe) Ltd"
@@ -1395,7 +1395,7 @@
     },
     "custodyTxt": {
      "v": "0€ até 250.000€",
-     "s": "0,02% ao ano sobre o excedente (tabela de 30/09/2026)"
+     "s": "0,02% ao ano sobre o excedente (tabela de 30/12/2026)"
     },
     "inact": {
      "v": "10€/mês",
@@ -1403,11 +1403,11 @@
     },
     "transfer": {
      "v": "25€ por posição",
-     "s": "Títulos espanhóis: 0,10% (mín. 100€)"
+     "s": "Por ISIN (tabela de 30/12/2026)"
     },
     "interest": {
      "v": "1,30%",
-     "s": "Taxa padrão em euros, em vigor desde 28/12/2026 (variável, revista todas as semanas). A campanha de 4,50% só abrange contas abertas entre 14/10/2026 e 31/12/2026. Verificado a 31/12/2026"
+     "s": "Taxa padrão em euros, em vigor desde 28/12/2026 (variável, revista todas as semanas). A campanha de 4,50% só abrange contas abertas entre 14/10/2026 e 31/12/2026. Verificado a 1/1/2027"
     },
     "entity": {
      "v": "XTB S.A., Sucursal em Portugal"
