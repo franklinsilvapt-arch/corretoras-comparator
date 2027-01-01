@@ -5,6 +5,23 @@
   var scriptEl = document.currentScript;
   var BASE = scriptEl ? scriptEl.src.replace(/[^/]*$/, '') : 'https://franklinsilvapt-arch.github.io/corretoras-comparator/';
   var LF = 'https://www.literaciafinanceira.pt';
+  /* Código fixo a um commit: quando o script é carregado do jsDelivr com @<commit>, o JS, o CSS e os logos só mudam
+     quando esse commit é trocado no custom code do Webflow. Os dados vêm sempre do GitHub Pages (main), para as taxas
+     continuarem a atualizar sem republicar o Webflow. */
+  var DADOS = 'https://franklinsilvapt-arch.github.io/corretoras-comparator/';
+  var FIXO = /^https:\/\/cdn\.jsdelivr\.net\/gh\/franklinsilvapt-arch\/corretoras-comparator@[0-9a-f]{40}\//.test(BASE);
+  /* Os dados são tratados como não confiáveis. Links: só https e só para estes domínios (uma corretora nova implica
+     juntar aqui o domínio e fixar um commit novo). Cores e logos dos dados também são validados antes de irem para o HTML. */
+  var HOSTS = ['www.literaciafinanceira.pt','www.activobank.pt','www.bancobest.pt','www.big.pt','www.bancocarregosa.com',
+    'www.bancoinvest.pt','bancoinvest.pt','www.degiro.pt','www.etoro.com','www.interactivebrokers.ie','lightyear.com',
+    'n26.com','docs.n26.com','www.openbank.pt','www.revolut.com','help.revolut.com','traderepublic.com',
+    'www.trading212.com','www.xtb.com'];
+  function urlOk(u){
+    try { var x = new URL(String(u)); return (x.protocol === 'https:' && !x.username && !x.password && HOSTS.indexOf(x.hostname) > -1) ? x.href : ''; }
+    catch(e){ return ''; }
+  }
+  function corOk(c){ return /^#[0-9a-fA-F]{3,8}$/.test(String(c)) ? String(c) : '#1A1A1A'; }
+  function imgOk(v){ v = String(v || ''); return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(v) ? v : ''; }
   var RISK = 'Investir envolve risco de perda de capital.';
   var CONF = 'A confirmar';
   var VERIFIED, USD_EUR, ETF_PRICE, US_PRICE_USD, B, PAIRS, LOGOS = window.LF_CC_LOGOS || {};
@@ -123,7 +140,7 @@
      servir a maioria dos pedidos em vez de ir sempre à origem. */
   var LFV = Math.floor(Date.now()/3600000);
   function lfGet(path){
-    var url = BASE + path;
+    var url = DADOS + path;
     function once(u, opt){
       return fetch(u, opt).then(function(r){
         if(!r.ok) throw new Error('HTTP ' + r.status + ' em ' + u);
@@ -148,8 +165,9 @@
     root.removeChild(p);
     if(ok) return;
     var nome = 'comparador-corretoras' + (/-staging\.js/.test(scriptEl ? scriptEl.src : '') ? '-staging' : '') + '.css';
-    var fontes = ['https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/corretoras-comparator@main/' + nome,
-                  BASE + nome + '?r=' + Date.now()];
+    var fontes = FIXO ? [BASE + nome]
+                      : ['https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/corretoras-comparator@main/' + nome,
+                         BASE + nome + '?r=' + Date.now()];
     (function tentar(i){
       if(i >= fontes.length) return;
       var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = fontes[i];
@@ -250,7 +268,7 @@
     /* Alguns links de afiliado passam por domínios que os bloqueadores de anúncios (lista EasyList) bloqueiam,
        como o ojrq.net da Impact. Se o domínio estiver bloqueado neste browser, o botão aponta para o site da corretora. */
     var BLOCKED=false, probed=false;
-    function ctaHref(b){ return (BLOCKED && b.cta.fallback) ? b.cta.fallback : b.cta.href; }
+    function ctaHref(b){ var h=urlOk(b.cta.href), f=urlOk(b.cta.fallback); return esc((BLOCKED && f) ? f : (h || f || LF)); }
     function probeBlock(){
       if(probed || typeof fetch!=='function') return; probed=true;
       fetch('https://www.ojrq.net/', {mode:'no-cors', credentials:'omit', cache:'no-store'})
@@ -260,16 +278,16 @@
   
     function logo(b,size){
       var st=(size?'width:'+size+'px;height:'+size+'px;':'');
-      var src=LOGOS[b.id]||b.logo;
+      var src=LOGOS[b.id]||imgOk(b.logo);
       if(src) return '<span class="cc-logo has-img" style="'+st+'" aria-hidden="true"><img src="'+src+'" alt=""></span>';
-      return '<span class="cc-logo" style="background:'+b.color+';'+st+'" aria-hidden="true">'+esc(b.short)+'</span>'; }
+      return '<span class="cc-logo" style="background:'+corOk(b.color)+';'+st+'" aria-hidden="true">'+esc(b.short)+'</span>'; }
   
     function shell(){
       root.innerHTML =
         '<div class="cc-meta">'+
           '<a class="cc-author" href="'+LF+'/autores/pedro-braz"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0f9b80a20ec1767fab5_Pedro-Braz.avif" alt="" onerror="this.parentNode.textContent=\'PB\'"></span><span><span class="cc-al">Autor</span><span class="cc-an">Pedro Braz</span></span></a>'+
           '<a class="cc-author" href="'+LF+'/autores/franklin-silva"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67922c46c9da6bf5d9bfdf20/683ee0ae5bc67fe0ef48466e_franklin-silva.avif" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cc-al">Revisor</span><span class="cc-an">Franklin C. da Silva</span></span></a>'+
-          '<span class="cc-author"><span class="cc-av">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+'</span><span><span class="cc-al">Última verificação</span><span class="cc-an">'+VERIFIED+'</span></span></span>'+
+          '<span class="cc-author"><span class="cc-av">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+'</span><span><span class="cc-al">Última verificação</span><span class="cc-an">'+esc(VERIFIED)+'</span></span></span>'+
         '</div>'+
         '<div class="cc-panel">'+
           '<p class="cc-step">Escolhe até <span id="cc-max">3</span> para comparar</p>'+
@@ -354,7 +372,7 @@
         var h='<div class="cc-hcell"><div class="cc-hname">'+logo(b,32)+'<span><b>'+esc(b.name)+'</b><small>'+esc(b.type)+'</small></span></div>';
         h+='<div class="cc-hextra">'+(b.hasPlan?'<div class="cc-pills" role="group" aria-label="Plano de comissões"><button type="button" class="cc-pill'+(S.ibkr==='fixed'?' is-on':'')+'" data-plan="fixed">Fixed</button><button type="button" class="cc-pill'+(S.ibkr==='tiered'?' is-on':'')+'" data-plan="tiered">Tiered</button></div>':'')+'</div>';
         h+='<a class="cc-btn" href="'+ctaHref(b)+'" target="_blank" rel="noopener sponsored"><span>'+esc(ctaLabel(b))+'</span>'+ARROW+'</a><span class="cc-risk">'+esc(b.risk)+'</span>';
-        if(b.review) h+='<a class="cc-review" href="'+b.review+'" target="_blank" rel="noopener">Ler análise completa</a>';
+        if(urlOk(b.review)) h+='<a class="cc-review" href="'+esc(urlOk(b.review))+'" target="_blank" rel="noopener">Ler análise completa</a>';
         return h+'</div>';
       }).join('')+'</div>';
   
@@ -374,7 +392,7 @@
         return '<div class="cc-sec'+(closed?' is-closed':'')+'"><button type="button" class="cc-sec-h" data-sec="'+sec.id+'" aria-expanded="'+(!closed)+'"><span class="cc-sec-t">'+(ICONS[sec.id]||'')+'<span>'+esc(sec.title)+(sec.sub?'<small>'+esc(sec.sub)+'</small>':'')+'</span></span>'+CHEV+'</button><div class="cc-sec-b">'+rows+'</div></div>';
       }).join('');
   
-      var srcRow='<div class="cc-row" style="border-top:1px solid #e9ecf1"><div class="cc-lab">Fontes<small>Preçários e páginas oficiais</small></div>'+sel.map(function(b){ return '<div class="cc-cell"><a class="cc-src" style="margin-left:0" href="'+b.src+'" target="_blank" rel="noopener">Preçário de '+esc(b.name)+'</a></div>'; }).join('')+'</div>';
+      var srcRow='<div class="cc-row" style="border-top:1px solid #e9ecf1"><div class="cc-lab">Fontes<small>Preçários e páginas oficiais</small></div>'+sel.map(function(b){ return '<div class="cc-cell"><a class="cc-src" style="margin-left:0" href="'+esc(urlOk(b.src)||LF)+'" target="_blank" rel="noopener">Preçário de '+esc(b.name)+'</a></div>'; }).join('')+'</div>';
   
       t.innerHTML=head+body+srcRow;
       if(sel.some(function(b){ return b.cta.fallback; })) probeBlock();
@@ -438,7 +456,7 @@
       var out=[];
       for(var i=0;i<sel.length;i++){ for(var j=i+1;j<sel.length;j++){
         var key=[sel[i].id,sel[j].id].sort().join('|');
-        if(PAIRS[key]) out.push('<a class="cc-pair" href="'+LF+'/artigos/'+PAIRS[key]+'" target="_blank" rel="noopener"><span>Comparação completa: <b>'+esc(sel[i].name)+' vs '+esc(sel[j].name)+'</b></span><span>Ler artigo</span></a>');
+        if(PAIRS[key] && /^[a-z0-9-]+$/.test(PAIRS[key])) out.push('<a class="cc-pair" href="'+LF+'/artigos/'+PAIRS[key]+'" target="_blank" rel="noopener"><span>Comparação completa: <b>'+esc(sel[i].name)+' vs '+esc(sel[j].name)+'</b></span><span>Ler artigo</span></a>');
       }}
       document.getElementById('cc-pairs').innerHTML=out.join('');
     }
