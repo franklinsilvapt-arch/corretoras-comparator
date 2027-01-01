@@ -1,0 +1,48 @@
+<!-- PILOTO (1 de janeiro de 2027): código fixo a um commit. Ainda NÃO está no Webflow.
+     Substitui o webflow-custom-code.html quando o Franklin der ok.
+
+     O que muda: no staging (webflow.io), o JS, o CSS e os logos vêm do jsDelivr com @<commit> (40 caracteres).
+     Um push para o main deixa de alterar o código que corre na página. Para pôr código novo no ar, troca-se o valor
+     de COMMIT aqui e publica-se o Webflow. Os dados (data/corretoras.json) continuam a vir do GitHub Pages (main)
+     e a atualizar sozinhos: é o próprio JS que os vai buscar lá.
+     Em produção (literaciafinanceira.pt) fica tudo como estava até o piloto ser validado.
+
+     COMMIT: o hash completo do commit com os ficheiros -staging a servir (git rev-parse HEAD ou a página do commit no GitHub).
+     Não uses @main nem um nome de branch: só um hash fixa o código. Com hash não é preciso v= (o ficheiro nunca muda). -->
+
+<!-- 1. Inside <head> tag -->
+<script>
+(function () {
+  var COMMIT = 'COLA_AQUI_O_HASH_DE_40_CARACTERES';
+  var stg = /\.webflow\.io$/.test(location.hostname);
+  var href = stg
+    ? 'https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/corretoras-comparator@' + COMMIT + '/comparador-corretoras-staging.css'
+    : 'https://franklinsilvapt-arch.github.io/corretoras-comparator/comparador-corretoras.css?v=20260928e';
+  document.write('<link rel="stylesheet" href="' + href + '">');
+})();
+</script>
+
+<!-- 2. Before </body> tag -->
+<script>
+(function () {
+  var COMMIT = 'COLA_AQUI_O_HASH_DE_40_CARACTERES';
+  var stg = /\.webflow\.io$/.test(location.hostname);
+  var base = stg
+    ? 'https://cdn.jsdelivr.net/gh/franklinsilvapt-arch/corretoras-comparator@' + COMMIT + '/'
+    : 'https://franklinsilvapt-arch.github.io/corretoras-comparator/';
+  var alvo = document.getElementById('lf-cc');
+  if (alvo && !alvo.innerHTML.replace(/\s/g, '')) alvo.innerHTML = '<p style="text-align:center;color:#697386">A carregar o comparador...</p>';
+  function carregar(ficheiro, tentativas, principal) {
+    var s = document.createElement('script');
+    s.src = base + ficheiro;
+    s.async = false; /* executa pela ordem de insercao: logos.js primeiro */
+    s.onerror = function () {
+      if (tentativas > 0) setTimeout(function () { carregar(ficheiro, tentativas - 1, principal); }, 1000);
+      else if (principal && alvo) alvo.innerHTML = '<p style="text-align:center;color:#697386">Não foi possível carregar o comparador. Tenta recarregar a página.</p>';
+    };
+    document.body.appendChild(s);
+  }
+  carregar(stg ? 'logos.js' : 'logos.js?v=20260924g', 1, false);
+  carregar(stg ? 'comparador-corretoras-staging.js' : 'comparador-corretoras.js?v=20260928e', 2, true);
+})();
+</script>
