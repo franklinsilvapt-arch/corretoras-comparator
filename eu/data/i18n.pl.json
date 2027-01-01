@@ -331,6 +331,9 @@
   "degiro": {
    "type": "Broker",
    "risk": "Inwestowanie wiąże się z ryzykiem straty.",
+   "offer": {
+    "t": "Tylko w Irlandii: zwrot pierwszych opłat transakcyjnych, do 100 €, jeśli aktywujesz rachunek do 31 stycznia 2027"
+   },
    "t": {
     "etfFee": {
      "v": "1 €",

@@ -308,6 +308,9 @@
   "degiro": {
    "type": "Broker",
    "risk": "Beleggen brengt risico op verlies met zich mee.",
+   "offer": {
+    "t": "Alleen in Ierland: je eerste transactiekosten terug, tot €100, als je de rekening uiterlijk 31 januari 2027 activeert"
+   },
    "t": {
     "etfFee": {
      "s": "ETF Core Selection op Tradegate. Andere ETF's: €2 + €1"
