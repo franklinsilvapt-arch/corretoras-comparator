@@ -5,6 +5,29 @@
   var scriptEl = document.currentScript;
   var BASE = scriptEl ? scriptEl.src.replace(/[^/]*$/, '') : 'https://franklinsilvapt-arch.github.io/corretoras-comparator/eu/';
   var EU = 'https://www.eupersonalfinance.eu';
+  /* Code pinned to a commit: when this script is loaded from jsDelivr with @<commit>, the JS and CSS only change when
+     that commit is swapped in the Webflow custom code. The data always comes from GitHub Pages (main), so rates keep
+     updating without republishing Webflow. */
+  var DATA = 'https://franklinsilvapt-arch.github.io/corretoras-comparator/eu/';
+  /* Data is treated as untrusted. Links: https only and only to these hosts (a new broker or a new source domain means
+     adding the host here and pinning a new commit). Colours and logos from the data are validated before reaching the HTML. */
+  var HOSTS = [
+    'bux.com', 'cdn.bitpanda.com', 'de.scalable.capital', 'eupersonalfinance.eu', 'help.revolut.com', 'lightyear.com',
+    'link-pso.xtb.com', 'partner.scalable-capital.de', 'revolut.ngih.net', 'traderepublic.com', 'www.bitpanda.com',
+    'www.degiro.ie', 'www.etoro.com', 'www.eupersonalfinance.eu', 'www.home.saxo', 'www.interactivebrokers.ie',
+    'www.revolut.com', 'www.trading212.com', 'www.xtb.com'];
+  var IMG_HOSTS = ['assets.scalable.capital', 'bux.com', 'cdn.prod.website-files.com', 'www.google.com', 'www.home.saxo'];
+  function urlOk(u) {
+    try { var x = new URL(String(u)); return (x.protocol === 'https:' && !x.username && !x.password && HOSTS.indexOf(x.hostname) > -1) ? String(u) : ''; }
+    catch (e) { return ''; }
+  }
+  function corOk(c) { return /^#[0-9a-fA-F]{3,8}$/.test(String(c)) ? String(c) : '#1A1A1A'; }
+  function imgOk(v) {
+    v = String(v || '');
+    if (/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v)) return v; /* an SVG inside <img> cannot run scripts */
+    try { var x = new URL(v); return (x.protocol === 'https:' && !x.username && !x.password && IMG_HOSTS.indexOf(x.hostname) > -1) ? v : ''; }
+    catch (e) { return ''; }
+  }
   var LANG = (function(){
     var p = location.pathname;
     if(/^\/nl(\/|$)/.test(p)) return 'nl';
@@ -151,9 +174,9 @@
   function boot(){
     var root0 = document.getElementById('eu-bc'); if(!root0) return;
     var bust = '?v=' + Date.now().toString().slice(0,-5);
-    var pData = fetch(BASE + 'data/brokers.json' + bust, {cache:'no-cache'}).then(function(r){ return r.json(); });
+    var pData = fetch(DATA + 'data/brokers.json' + bust, {cache:'no-cache'}).then(function(r){ return r.json(); });
     var pTr = LANG === 'en' ? Promise.resolve(null)
-      : fetch(BASE + 'data/i18n.' + LANG + '.json' + bust, {cache:'no-cache'})
+      : fetch(DATA + 'data/i18n.' + LANG + '.json' + bust, {cache:'no-cache'})
           .then(function(r){ return r.ok ? r.json() : null; }, function(){ return null; });
     Promise.all([pData, pTr])
       .then(function(res){
@@ -246,11 +269,11 @@
     /* Some affiliate links go through domains that ad blockers (EasyList) block, like Impact's sjv.io and ngih.net.
        If the broker's probe domain is blocked in this browser, the button points to the broker's own site. */
     var BLOCKED={}, probed={};
-    function ctaHref(b){ return (b.cta.probe && BLOCKED[b.cta.probe] && b.cta.fallback) ? b.cta.fallback : b.cta.href; }
+    function ctaHref(b){ var h=urlOk(b.cta.href), f=urlOk(b.cta.fallback); return esc((b.cta.probe && BLOCKED[b.cta.probe] && f) ? f : (h || f || EU)); }
     function probeBlock(sel){
       if(typeof fetch!=='function') return;
       sel.forEach(function(b){
-        var u=b.cta.probe; if(!u || probed[u]) return; probed[u]=true;
+        var u=b.cta.probe; if(!u || probed[u] || !/^https:\/\/[a-z0-9.-]+\/?$/i.test(u)) return; probed[u]=true;
         fetch(u, {mode:'no-cors', credentials:'omit', cache:'no-store'})
           .then(function(){}, function(){ BLOCKED[u]=true; renderTable(); });
       });
@@ -262,21 +285,21 @@
       var o=b.offer; if(!o) return '';
       return '<div class="cc-offer"><span class="cc-offer-b">'+T.offerBadge+'</span>'
         +'<span class="cc-offer-t">'+esc(o.t)+'.'+(o.c?' '+T.useCode+' <b>'+esc(o.c)+'</b>.':'')+'</span>'
-        +'<a class="cc-offer-a" href="'+o.a+'" target="_blank" rel="noopener">'+T.howItWorks+'</a></div>';
+        +(urlOk(o.a)?'<a class="cc-offer-a" href="'+esc(o.a)+'" target="_blank" rel="noopener">'+T.howItWorks+'</a>':'')+'</div>';
     }
 
     function logo(b,size){
       var st=(size?'width:'+size+'px;height:'+size+'px;':'');
-      var src=LOGOS[b.id]||b.logo;
-      if(src) return '<span class="cc-logo has-img" style="'+st+'" aria-hidden="true"><img src="'+src+'" alt=""></span>';
-      return '<span class="cc-logo" style="background:'+b.color+';'+st+'" aria-hidden="true">'+esc(b.short)+'</span>'; }
+      var src=LOGOS[b.id]||imgOk(b.logo);
+      if(src) return '<span class="cc-logo has-img" style="'+st+'" aria-hidden="true"><img src="'+esc(src)+'" alt=""></span>';
+      return '<span class="cc-logo" style="background:'+corOk(b.color)+';'+st+'" aria-hidden="true">'+esc(b.short)+'</span>'; }
 
     function shell(){
       root.innerHTML =
         '<div class="cc-meta">'+
           '<a class="cc-author" href="'+EU+'/authors/pedro-braz"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe27339d0478018a43f6_pedro-braz.jpg" alt="" onerror="this.parentNode.textContent=\'PB\'"></span><span><span class="cc-al">'+T.author+'</span><span class="cc-an">Pedro Braz</span></span></a>'+
           '<a class="cc-author" href="'+EU+'/authors/franklin-silva"><span class="cc-av"><img src="https://cdn.prod.website-files.com/67b3586be7527f75ff1f0179/6899fe1f4b3e6c03cba5a6e2_franklin-silva.jpg" alt="" onerror="this.parentNode.textContent=\'FS\'"></span><span><span class="cc-al">'+T.reviewer+'</span><span class="cc-an">Franklin C. da Silva</span></span></a>'+
-          '<span class="cc-author"><span class="cc-av">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+'</span><span><span class="cc-al">'+T.lastChecked+'</span><span class="cc-an">'+VERIFIED+'</span></span></span>'+
+          '<span class="cc-author"><span class="cc-av">'+'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>'+'</span><span><span class="cc-al">'+T.lastChecked+'</span><span class="cc-an">'+esc(VERIFIED)+'</span></span></span>'+
         '</div>'+
         '<div class="cc-panel">'+
           '<p class="cc-step">'+T.chooseUpTo+' <span id="cc-max">3</span> '+T.toCompare+'</p>'+
@@ -375,7 +398,7 @@
         h+='<div class="cc-hextra">'+(b.hasPlan?'<div class="cc-pills" role="group" aria-label="'+T.pricingPlan+'"><button type="button" class="cc-pill'+(S.ibkr==='fixed'?' is-on':'')+'" data-plan="fixed">'+T.planFixed+'</button><button type="button" class="cc-pill'+(S.ibkr==='tiered'?' is-on':'')+'" data-plan="tiered">'+T.planTiered+'</button></div>':'')+'</div>';
         h+=ctaHtml(b);
         h+=offerHtml(b);
-        if(b.review) h+='<a class="cc-review" href="'+b.review+'" target="_blank" rel="noopener">'+T.readReview+'</a>';
+        if(urlOk(b.review)) h+='<a class="cc-review" href="'+esc(b.review)+'" target="_blank" rel="noopener">'+T.readReview+'</a>';
         return h+'</div>';
       }).join('')+'</div>';
 
@@ -400,7 +423,7 @@
         return '<div class="cc-sec'+(closed?' is-closed':'')+'"><button type="button" class="cc-sec-h" data-sec="'+sec.id+'" aria-expanded="'+(!closed)+'"><span class="cc-sec-t">'+(ICONS[sec.id]||'')+'<span>'+esc(sec.title)+(sec.sub?'<small>'+esc(sec.sub)+'</small>':'')+'</span></span>'+CHEV+'</button><div class="cc-sec-b">'+rows+'</div></div>';
       }).join('');
 
-      var srcRow='<div class="cc-row" style="border-top:1px solid #e9ecf1"><div class="cc-lab">'+T.sources+'<small>'+T.sourcesSub+'</small></div>'+sel.map(function(b){ return '<div class="cc-cell"><a class="cc-src" style="margin-left:0" href="'+b.src+'" target="_blank" rel="noopener">'+esc(b.name)+T.feesSuffix+'</a></div>'; }).join('')+'</div>';
+      var srcRow='<div class="cc-row" style="border-top:1px solid #e9ecf1"><div class="cc-lab">'+T.sources+'<small>'+T.sourcesSub+'</small></div>'+sel.map(function(b){ return '<div class="cc-cell"><a class="cc-src" style="margin-left:0" href="'+esc(urlOk(b.src)||EU)+'" target="_blank" rel="noopener">'+esc(b.name)+T.feesSuffix+'</a></div>'; }).join('')+'</div>';
 
       t.innerHTML=head+body+srcRow;
       probeBlock(sel);
@@ -467,7 +490,7 @@
       var out=[];
       for(var i=0;i<sel.length;i++){ for(var j=i+1;j<sel.length;j++){
         var key=[sel[i].id,sel[j].id].sort().join('|');
-        if(PAIRS[key]) out.push('<a class="cc-pair" href="'+EU+'/articles/'+PAIRS[key]+'" target="_blank" rel="noopener"><span>'+T.fullComparison+' <b>'+esc(sel[i].name)+T.vs+esc(sel[j].name)+'</b></span><span>'+T.readArticle+'</span></a>');
+        if(PAIRS[key] && /^[a-z0-9-]+$/.test(PAIRS[key])) out.push('<a class="cc-pair" href="'+EU+'/articles/'+PAIRS[key]+'" target="_blank" rel="noopener"><span>'+T.fullComparison+' <b>'+esc(sel[i].name)+T.vs+esc(sel[j].name)+'</b></span><span>'+T.readArticle+'</span></a>');
       }}
       document.getElementById('cc-pairs').innerHTML=out.join('');
     }

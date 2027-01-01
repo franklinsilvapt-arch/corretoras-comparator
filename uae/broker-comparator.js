@@ -12,6 +12,36 @@
   var scriptEl = document.currentScript;
   var BASE = scriptEl ? scriptEl.src.replace(/[^/]*$/, '') : 'https://franklinsilvapt-arch.github.io/corretoras-comparator/uae/';
   var BM = 'https://www.brokermatch.ae';
+  /* Code pinned to a commit: when this script is loaded from jsDelivr with @<commit>, the JS and CSS only change when
+     that commit is swapped in the Webflow custom code. The data always comes from GitHub Pages (main), so rates keep
+     updating without republishing Webflow. */
+  var DATA = 'https://franklinsilvapt-arch.github.io/corretoras-comparator/uae/';
+  /* Data is treated as untrusted. Links: https only and only to these hosts (a new broker or a new source domain means
+     adding the host here and pinning a new commit). Colours and logos from the data are validated before reaching the HTML. */
+  var HOSTS = [
+    'adcbsecurities.com', 'admiralmarkets.sc', 'admirals.com', 'amana.app', 'app.efghermesone.com',
+    'assets.ctfassets.net', 'bankfab.com', 'bitoasis.net', 'brokermatch.ae', 'capital.com', 'cfi.trade',
+    'cms.naga.com', 'deriv.com', 'dfsa.ae', 'efgholding.com', 'en.swissquote.ae', 'fusionmarkets.com', 'getstake.com',
+    'help.getstake.com', 'helpcentre.trading212.com', 'investors.interactivebrokers.com', 'multibankfx.com',
+    'naga.com', 'pepperstone.com', 'sarwa.co', 'support.bitoasis.net', 'tastytrade.com', 'uae.vantagehelpcenter.com',
+    'vigco.co', 'wio.io', 'wioinvest.io', 'www.adcbsecurities.com', 'www.adgm.com', 'www.adibsecurities.ae',
+    'www.adss.com', 'www.avatrade.ae', 'www.avatrade.com', 'www.bankfab.com', 'www.brokermatch.ae',
+    'www.cmcmarkets.com', 'www.dfsa.ae', 'www.efghermesone.com', 'www.emiratesnbdsecurities.com', 'www.equiti.com',
+    'www.etoro.com', 'www.fpmarkets.com', 'www.fxpro.com', 'www.home.saxo', 'www.ig.com', 'www.mashreqsecurities.com',
+    'www.multibankfx.com', 'www.plus500.com', 'www.sarwa.co', 'www.swissquote.com', 'www.vara.ae', 'www.xm.com',
+    'www.xtb.com'];
+  var IMG_HOSTS = ['cdn.prod.website-files.com'];
+  function urlOk(u) {
+    try { var x = new URL(String(u)); return (x.protocol === 'https:' && !x.username && !x.password && HOSTS.indexOf(x.hostname) > -1) ? String(u) : ''; }
+    catch (e) { return ''; }
+  }
+  function corOk(c) { return /^#[0-9a-fA-F]{3,8}$/.test(String(c)) ? String(c) : '#1A1A1A'; }
+  function imgOk(v) {
+    v = String(v || '');
+    if (/^data:image\/(png|jpeg|webp|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v)) return v; /* an SVG inside <img> cannot run scripts */
+    try { var x = new URL(v); return (x.protocol === 'https:' && !x.username && !x.password && IMG_HOSTS.indexOf(x.hostname) > -1) ? v : ''; }
+    catch (e) { return ''; }
+  }
   var ROOT_ID = 'bm-bc';
   var LANG = (/^ar/i.test(document.documentElement.lang || '') || /^\/ar(\/|$)/.test(location.pathname)) ? 'ar' : 'en';
   var AR = LANG === 'ar';
@@ -169,8 +199,8 @@
     var root0 = document.getElementById(ROOT_ID); if (!root0) return;
     arabicFaq();
     var bust = '?v=' + Date.now().toString().slice(0, -5);
-    var jobs = [getJSON(BASE + 'data/brokers.json' + bust)];
-    if (AR) jobs.push(getJSON(BASE + 'data/brokers-ar.json' + bust).catch(function (e) { console.error(e); return null; }));
+    var jobs = [getJSON(DATA + 'data/brokers.json' + bust)];
+    if (AR) jobs.push(getJSON(DATA + 'data/brokers-ar.json' + bust).catch(function (e) { console.error(e); return null; }));
     Promise.all(jobs).then(function (res) {
       var d = res[0];
       if (AR) applyArabic(d, res[1]);
@@ -318,11 +348,11 @@
 
     function logo(b, size) {
       var st = size ? 'width:' + size + 'px;height:' + size + 'px;' : '';
-      if (b.logo) return '<span class="cc-logo has-img" style="' + st + '" aria-hidden="true"><img src="' + esc(b.logo) + '" alt="" loading="lazy" onerror="var s=this.parentNode;s.className=\'cc-logo\';s.style.background=\'' + esc(b.color) + '\';s.textContent=\'' + esc(b.short).replace(/'/g, '') + '\'"></span>';
-      return '<span class="cc-logo" style="background:' + esc(b.color) + ';' + st + '" aria-hidden="true">' + esc(b.short) + '</span>';
+      if (imgOk(b.logo)) return '<span class="cc-logo has-img" style="' + st + '" aria-hidden="true"><img src="' + esc(b.logo) + '" alt="" loading="lazy" onerror="var s=this.parentNode;s.className=\'cc-logo\';s.style.background=\'' + corOk(b.color) + '\';s.textContent=\'' + esc(b.short).replace(/'/g, '') + '\'"></span>';
+      return '<span class="cc-logo" style="background:' + corOk(b.color) + ';' + st + '" aria-hidden="true">' + esc(b.short) + '</span>';
     }
     function ctaLink(b, cls) {
-      return '<a class="' + cls + '" href="' + esc(b.cta.href) + '" target="_blank" rel="' + (b.cta.plain ? 'noopener' : 'noopener sponsored') + '"><span>' + esc(T.visit(b.name)) + '</span>' + ARROW + '</a>';
+      return '<a class="' + cls + '" href="' + esc(urlOk(b.cta.href) || BM) + '" target="_blank" rel="' + (b.cta.plain ? 'noopener' : 'noopener sponsored') + '"><span>' + esc(T.visit(b.name)) + '</span>' + ARROW + '</a>';
     }
     function ctaHtml(b) {
       return ctaLink(b, 'cc-btn') + (b.risk ? '<span class="cc-risk">' + esc(b.risk) + '</span>' : '');
@@ -332,7 +362,7 @@
     /* sign-up bonus: headline, promo code to copy and a link to the article that explains it */
     function offerHtml(b) {
       if (!hasOffer(b)) return '';
-      var o = b.offer, href = o.a ? (o.noAr ? o.a : loc(o.a)) : '';
+      var o = b.offer, href = o.a ? urlOk(o.noAr ? o.a : loc(o.a)) : '';
       var foot = (o.c ? '<button type="button" class="cc-code" data-code="' + esc(o.c) + '" dir="ltr" aria-label="' + esc(T.copyCode(o.c)) + '"><span>' + esc(o.c) + '</span>' + COPY + '</button>' : '')
         + (href ? '<a class="cc-offer-a" href="' + esc(href) + '" target="_blank" rel="noopener">' + T.howItWorks + '</a>' : '');
       return '<div class="cc-offer"><span class="cc-offer-b">' + GIFT + T.offerBadge + '</span><span class="cc-offer-t">' + esc(o.t) + '</span>'
@@ -484,7 +514,7 @@
         + (b.score ? '<small class="cc-score">' + STAR + T.score + ' ' + b.score.toFixed(1) + '/5</small>' : '') + '</span></div>';
       h += '<div class="cc-hextra">' + (b.hasPlan ? '<div class="cc-pills" role="group" aria-label="' + T.pricingPlan + '"><button type="button" class="cc-pill' + (S.ibkr === 'fixed' ? ' is-on' : '') + '" data-plan="fixed">' + T.planFixed + '</button><button type="button" class="cc-pill' + (S.ibkr === 'tiered' ? ' is-on' : '') + '" data-plan="tiered">' + T.planTiered + '</button></div>' : '') + offerHtml(b) + '</div>';
       h += ctaHtml(b);
-      if (b.review) h += '<a class="cc-review" href="' + esc(loc(b.review)) + '" target="_blank" rel="noopener">' + T.readReview + '</a>';
+      if (urlOk(loc(b.review))) h += '<a class="cc-review" href="' + esc(loc(b.review)) + '" target="_blank" rel="noopener">' + T.readReview + '</a>';
       return h + '</div>';
     }
 
@@ -510,8 +540,8 @@
       }).join('');
       var srcRow = '<div class="cc-row cc-srcrow"><div class="cc-lab">' + T.sources + '<small>' + T.sourcesSub + '</small></div>' + sel.map(function (b) {
         var s = b.src || {};
-        return '<div class="cc-cell">' + (s.fees ? '<a class="cc-src" href="' + esc(s.fees) + '" target="_blank" rel="noopener">' + esc(T.srcFees(b.name)) + '</a>' : '')
-          + (s.reg ? '<a class="cc-src" href="' + esc(s.reg) + '" target="_blank" rel="noopener">' + esc(T.srcReg(b.name)) + '</a>' : '') + '</div>';
+        return '<div class="cc-cell">' + (urlOk(s.fees) ? '<a class="cc-src" href="' + esc(s.fees) + '" target="_blank" rel="noopener">' + esc(T.srcFees(b.name)) + '</a>' : '')
+          + (urlOk(s.reg) ? '<a class="cc-src" href="' + esc(s.reg) + '" target="_blank" rel="noopener">' + esc(T.srcReg(b.name)) + '</a>' : '') + '</div>';
       }).join('') + '</div>';
 
       t.innerHTML = head + body + srcRow;

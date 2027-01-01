@@ -7,21 +7,19 @@ Ficheiros servidos pelo GitHub Pages em https://franklinsilvapt-arch.github.io/c
 - `comparador-corretoras-staging.css`: estilos (namespace `#lf-cc`).
 - `logos.js`: logos das 14 corretoras em data URI.
 - `*-staging.js` / `*-staging.css`: versões usadas pela página no webflow.io. Mudanças de design e código entram primeiro aqui. Os ficheiros de produção (`comparador-corretoras.js` e `.css`) só são criados ou atualizados, a partir dos de staging, com ok do Franklin.
-- `webflow-custom-code.html`: código a colar na página do Webflow (antes do `</body>`).
+- `webflow-custom-code.html`: código a colar na página do Webflow (head e antes do `</body>`).
 
 Regra de verificação: cada valor é confirmado no site ou preçário oficial da corretora.
 
-### Piloto: código fixo a um commit (janeiro de 2027, só staging)
+### Código fixo a um commit (desde 1 de janeiro de 2027)
 
-Hoje a página carrega o JS e o CSS do GitHub Pages, ou seja, do `main`: qualquer push para o `main` passa a correr no site sem revisão. O piloto separa código e dados.
+Vale para os três comparadores deste repositório (LF, BrokerMatch em `uae/` e EUPF em `eu/`). Antes, as páginas carregavam o JS e o CSS do GitHub Pages, ou seja, do `main`: qualquer push para o `main` passava a correr no site sem revisão.
 
-- Código (JS, CSS, logos): o custom code do Webflow aponta para o jsDelivr com `@<commit>` (`webflow-custom-code-piloto.html`). Só muda quando alguém troca o hash no Webflow e publica.
-- Dados (`data/corretoras.json`): continuam a vir do GitHub Pages (`main`) e a atualizar sozinhos. O JS vai buscá-los a um endereço fixo (`DADOS`), não à pasta de onde foi carregado.
+- Código (JS, CSS, logos): o custom code do Webflow aponta para o jsDelivr com `@<commit>` (ver `webflow-custom-code.html` e `uae/webflow-custom-code.html`). Só muda quando alguém troca o hash no Webflow e publica.
+- Dados (`data/*.json`): continuam a vir do GitHub Pages (`main`) e a atualizar sozinhos. O JS vai buscá-los a um endereço fixo (`DADOS` no LF, `DATA` nos outros), não à pasta de onde foi carregado.
 - Os dados são tratados como não confiáveis: links só em https e só para os domínios da lista `HOSTS` no JS, cores e logos validados, textos e data de verificação sempre escapados. Um JSON adulterado pode mostrar números errados, mas não injeta código nem leva cliques para outro domínio.
-- Corretora nova: juntar o domínio a `HOSTS` (além do `CALC`) e fixar um commit novo.
-- Pôr código novo no ar: merge, copiar o hash do commit, trocar `COMMIT` no custom code da página e publicar o Webflow.
-
-Por agora só o `comparador-corretoras-staging.js` tem estas alterações. Produção fica igual até o piloto ser validado.
+- Corretora nova ou domínio novo numa fonte: juntar o domínio a `HOSTS` no JS (staging e produção) e fixar um commit novo. Sem isso, o link não aparece.
+- Pôr código novo no ar: merge, copiar o hash completo do commit (40 caracteres), trocar `COMMIT` no head e no footer do custom code da página e publicar o Webflow. Já não há `v=` para subir.
 
 ## Comparador de brokers do BrokerMatch (brokermatch.ae), pasta `uae/`
 
