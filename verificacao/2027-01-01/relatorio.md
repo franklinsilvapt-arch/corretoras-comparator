@@ -25,3 +25,30 @@ BCE: facilidade de depósito a 2,75% desde 23/12/2026 (subida de 0,25 p.p. decid
 ## Build EU
 
 eu/broker-comparator.js e .css são iguais aos pares de staging.
+
+
+---
+
+# Segunda passagem, com o Franklin presente (11:00 a 11:25 UTC)
+
+As páginas que de manhã davam PROVENANCE_REQUIRED abriram. Muitas são cópias guardadas: a data vai indicada quando conta.
+
+## Aplicado
+
+`aplicar-auto.py`: [dry run](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/53130460462) e [aplicação](https://github.com/franklinsilvapt-arch/corretoras-comparator/actions/runs/53130479529), ambos com success.
+
+- IBKR, nos dois ficheiros: 2,190% para 2,564% (https://www.interactivebrokers.ie/en/accounts/fees/pricing-interest-rates.php).
+- Lightyear Savings: Portugal 2,55% para 2,72%, Europa 2,54% para 2,75% (https://lightyear.com/en-pt/vaults e /en-eu/vaults).
+- Scalable: 2,60% para 2,85%. Na Alemanha, 6% para novos clientes até 10.000€ até 1/03/2027.
+
+Traduções NL e PL atualizadas. Webflow, só staging: resumos dos 22 países, mais NL e PL.
+
+## Ofertas e links
+
+- DEGIRO: há campanha ativa em degiro.ie, até 100€ em comissões, válida até 31/01/2027 e só para contas irlandesas. Em degiro.pt não aparece nenhuma.
+- eToro: a oferta bate certo com o artigo.
+- XTB e IBKR: os links de afiliado levam ao sítio certo. Os restantes recusam leitura automática e têm de ser abertos à mão.
+
+## Continua por confirmar, bloqueia a data
+
+Trade Republic, Trading 212, XTB (a tabela de taxas vem vazia), eToro (cópia de 11/12/2026) e as comissões, que não foram revistas uma a uma.
