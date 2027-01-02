@@ -55,9 +55,9 @@
       custody: function(p){ return {v:0, s:'Custódia isenta'}; }
     },
     'carregosa': {
-      etf: function(a){ var c=Math.max(10,a*0.0008)*1.04; return {v:c, s:'GoBulling Investor, Euronext: 0,08% (mín. 10€) + 4% de selo'}; },
-      us: function(a){ var usd=a/USD_EUR; var c=Math.max(12.5,usd/US_PRICE_USD*0.05)*USD_EUR*1.04+a*0.005; return {v:c, s:'0,05$/ação (mín. 12,50$) + selo + câmbio de 0,5%'}; },
-      plan: function(m){ var c=Math.max(10,m*0.0008)*1.04*12; return {v:c, s:'12 ordens por ano (sem planos automáticos)'}; },
+      etf: function(a){ var c=(a<20000?7:Math.max(10,a*0.0008))*1.04; return {v:c, s:'GoBulling Investor, campanha até 30/06/2027: 7€ + 4% de selo'}; },
+      us: function(a){ var usd=a/USD_EUR; var c=(usd<20000?7:Math.max(12.5,usd/US_PRICE_USD*0.05)*USD_EUR)*1.04+a*0.005; return {v:c, s:'Campanha até 30/06/2027: 7€ por ordem + selo + câmbio de 0,5%'}; },
+      plan: function(m){ return {v:7*1.04*12, s:'12 ordens por ano (preço de campanha)'}; },
       custody: function(p){ return {v:0, s:'Sem custódia na GoBulling Investor e Pro'}; }
     },
     'degiro': {
